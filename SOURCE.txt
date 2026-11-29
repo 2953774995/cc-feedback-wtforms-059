@@ -1,0 +1,5 @@
+来源仓库：https://github.com/wtforms/wtforms
+冻结 commit：0b128269fbc7d6fabbb7e6fcc9f672d683229bfc
+许可证：BSD-3-Clause
+导入日期：2026-11-29
+说明：本目录为评测底座，已剥离上游 git 历史，仅保留代码快照。
