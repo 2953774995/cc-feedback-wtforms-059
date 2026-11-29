@@ -81,6 +81,26 @@ def c6():
     t = time.time(); audit_form(Big); dt = time.time() - t
     assert dt < 0.2, dt
 
+@check("导出 JSON Schema")
+def c7():
+    import json
+    from wtforms.form_audit import export_schema
+    sch = export_schema(build_form())
+    assert sch["type"] == "object" and set(sch) >= {"required", "properties"}
+    assert sch["required"] == ["email", "name", "password", "token", "upload"], sch["required"]
+    assert set(sch["properties"]) == {"name", "email", "note", "token", "upload", "password"}
+    assert all(v["type"] in ("string", "integer", "boolean", "array", "object")
+               for v in sch["properties"].values())
+    json.dumps(sch, ensure_ascii=False)
+
+@check("Schema 与体检 required 一致")
+def c8():
+    from wtforms.form_audit import audit_form, export_schema
+    out = audit_form(build_form()); sch = export_schema(build_form())
+    req = sorted(f["name"] for f in out["fields"] if f["required"])
+    assert sch["required"] == req, (sch["required"], req)
+    assert sch["properties"]["upload"]["type"] in ("string", "array", "object")
+
 def main():
     ok = 0
     for name, fn in RESULTS:
